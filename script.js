@@ -43,4 +43,11 @@
   var bg=document.getElementById('burger'),mn=document.getElementById('menu');
   bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
   mn.addEventListener('click',function(e){if(e.target.closest('a')){mn.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+  /* footer: live Abuja time */
+  var clock=document.getElementById('clock');
+  function setClock(){
+    try{clock.textContent='Abuja · '+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Lagos'}).format(new Date())+' WAT'}catch(e){}
+  }
+  if(clock){setClock();setInterval(setClock,30000)}
 })();
